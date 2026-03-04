@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#121212" />
+  <title>Controle Financeiro</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Dexie (IndexedDB helper) via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/dexie@3/dist/dexie.min.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="tabs" role="tablist" aria-label="Abas">
+      <button class="tab is-active" data-tab="diario" role="tab">Diário</button>
+      <button class="tab" data-tab="semanal" role="tab">Semanal</button>
+      <button class="tab" data-tab="mensal" role="tab">Mensal</button>
+      <button class="tab" data-tab="resumo" role="tab">Resumo</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="period">
+      <button id="btnPeriod" class="period-btn" type="button"></button>
+      <div class="period-hint">Período: 04:00 → 04:00 (horário local)</div>
+      <div id="dayState" class="day-state"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Totais</div>
+
+      <div class="big-row">
+        <div class="big-label">Ganhos</div>
+        <div id="vGanhos" class="big-value">—</div>
+      </div>
+
+      <div class="big-row">
+        <div class="big-label">Gastos</div>
+        <div id="vGastos" class="big-value">—</div>
+      </div>
+
+      <div class="mid-row">
+        <div id="vSaldo" class="mid-value">Saldo: —</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title row-between">
+        <span>Gastos por categoria</span>
+        <button id="btnMenu" class="link-btn" type="button">Backup</button>
+      </div>
+
+      <div class="table-head">
+        <div>Categoria</div>
+        <div class="right">Total</div>
+      </div>
+
+      <div id="catList" class="table-body"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">Cálculos do período</div>
+      <div id="calcList" class="calc"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-bar" aria-label="Ações">
+    <button id="btnAddExpense" class="action-btn" type="button">Lançar gasto</button>
+    <button id="btnStartDay" class="action-btn" type="button">Iniciar dia</button>
+    <button id="btnPauseFinish" class="action-btn" type="button">Pausar/Finalizar</button>
+    <button id="btnFuel" class="action-btn" type="button">Abastecer</button>
+  </nav>
+
+  <!-- Modal base -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="modalTitle" class="modal-title"></div>
+        <button class="icon-btn" type="button" data-close="1">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./db.js"></script>
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="./pwa.js"></script>
+</body>
+</html>
