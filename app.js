@@ -170,6 +170,9 @@ function shiftPeriod(step){
   }
 }
 
+btnPrevPeriod.addEventListener("click", () => shiftPeriod(-1));
+btnNextPeriod.addEventListener("click", () => shiftPeriod(1));
+
 /** ====== Modal helper ====== **/
 const modal = document.getElementById("modal");
 const modalTitle = document.getElementById("modalTitle");
@@ -194,15 +197,12 @@ modal.addEventListener("click", (e) => {
   if (t && t.dataset && t.dataset.close === "1") closeModal();
 });
 
-btnPrevPeriod.addEventListener("click", () => shiftPeriod(-1));
-btnNextPeriod.addEventListener("click", () => shiftPeriod(1));
-
 /** ====== UI render ====== **/
 const btnPeriod = document.getElementById("btnPeriod");
-const dayState = document.getElementById("dayState");
-const vGanhos = document.getElementById("vGanhos");
 const btnPrevPeriod = document.getElementById("btnPrevPeriod");
 const btnNextPeriod = document.getElementById("btnNextPeriod");
+const dayState = document.getElementById("dayState");
+const vGanhos = document.getElementById("vGanhos");
 const vGastos = document.getElementById("vGastos");
 const vSaldo = document.getElementById("vSaldo");
 const catList = document.getElementById("catList");
