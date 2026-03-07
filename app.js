@@ -170,9 +170,6 @@ function shiftPeriod(step){
   }
 }
 
-btnPrevPeriod.addEventListener("click", () => shiftPeriod(-1));
-btnNextPeriod.addEventListener("click", () => shiftPeriod(1));
-
 /** ====== Modal helper ====== **/
 const modal = document.getElementById("modal");
 const modalTitle = document.getElementById("modalTitle");
@@ -208,6 +205,8 @@ const vSaldo = document.getElementById("vSaldo");
 const catList = document.getElementById("catList");
 const calcList = document.getElementById("calcList");
 
+btnPrevPeriod.addEventListener("click", () => shiftPeriod(-1));
+btnNextPeriod.addEventListener("click", () => shiftPeriod(1));
 
 async function refresh(){
   const b = boundsForTab(state.tab, state);
